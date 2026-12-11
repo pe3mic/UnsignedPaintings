@@ -2,6 +2,7 @@ package com.pe3mic.UnsignedPaintings.util;
 
 import com.mojang.blaze3d.platform.NativeImage;
 import com.pe3mic.UnsignedPaintings.UnsignedPaintingsClient;
+import com.pe3mic.UnsignedPaintings.rendering.ShapedBack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
@@ -26,6 +27,9 @@ public class ImageData {
 
     public boolean ready = false;
     public boolean needsReload = false;
+
+    private ShapedBack shapedBack;
+    private static final int SHAPE_RESOLUTION = 64;
 
     public int width;
     public int height;
@@ -120,6 +124,7 @@ public class ImageData {
         this.baseImage = image;
         this.width = image.getWidth();
         this.height = image.getHeight();
+        this.shapedBack = buildShapedBack(image);
         this.baseIdentifier = baseIdentifier;
         this.workingIdentifier = baseIdentifier.withSuffix("_working");
         this.ready = true;
@@ -128,6 +133,42 @@ public class ImageData {
 
     public Identifier getBaseIdentifier() {
         return getIdentifier(width, height, false);
+    }
+
+    public ShapedBack getShapedBack() {
+        return shapedBack;
+    }
+
+    private static ShapedBack buildShapedBack(BufferedImage image) {
+        int imageWidth = image.getWidth();
+        int imageHeight = image.getHeight();
+        float scale = Math.min(1f, (float) SHAPE_RESOLUTION / Math.max(imageWidth, imageHeight));
+        int width = Math.max(1, Math.round(imageWidth * scale));
+        int height = Math.max(1, Math.round(imageHeight * scale));
+
+        boolean[] mask = new boolean[width * height];
+        for (int y = 0; y < height; y++) {
+            int y0 = y * imageHeight / height;
+            int y1 = Math.max(y0 + 1, (y + 1) * imageHeight / height);
+            for (int x = 0; x < width; x++) {
+                int x0 = x * imageWidth / width;
+                int x1 = Math.max(x0 + 1, (x + 1) * imageWidth / width);
+                mask[y * width + x] = mostlyOpaque(image, x0, y0, x1, y1);
+            }
+        }
+        return ShapedBack.fromMask(mask, width, height);
+    }
+
+    private static boolean mostlyOpaque(BufferedImage image, int x0, int y0, int x1, int y1) {
+        int opaque = 0;
+        int total = 0;
+        for (int y = y0; y < y1; y++) {
+            for (int x = x0; x < x1; x++) {
+                if (((image.getRGB(x, y) >>> 24) & 0xFF) >= 128) opaque++;
+                total++;
+            }
+        }
+        return opaque * 2 >= total;
     }
 
     public Identifier getIdentifier(int width, int height, boolean working) {

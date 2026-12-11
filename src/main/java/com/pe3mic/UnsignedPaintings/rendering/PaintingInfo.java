@@ -192,6 +192,10 @@ public class PaintingInfo extends ImageInfo {
         return back;
     }
 
+    public ShapedBack getShapedBack() {
+        return image == null ? null : image.getShapedBack();
+    }
+
     public float getWidth() {
         return width;
     }

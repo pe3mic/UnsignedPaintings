@@ -39,6 +39,30 @@ public class Cuboid {
         return new Cuboid(width, height, 1/8f, 0, -5/6f, 0);
     }
 
+    public float frontZ() {
+        return offset.z() + size.z() / 2f;
+    }
+
+    public float backZ() {
+        return offset.z() - size.z() / 2f;
+    }
+
+    public float minX() {
+        return offset.x() - size.x() / 2f;
+    }
+
+    public float minY() {
+        return offset.y() - size.y() / 2f;
+    }
+
+    public float sizeX() {
+        return size.x();
+    }
+
+    public float sizeY() {
+        return size.y();
+    }
+
     public void renderFace(PoseStack.Pose matrix, VertexConsumer vertexConsumer, Vector3f face, boolean split, int light) {
         AxisAngle4f rotation;
 
