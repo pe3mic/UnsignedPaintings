@@ -1,0 +1,28 @@
+{
+  "required": true,
+  "package": "com.pe3mic.UnsignedPaintings.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "plugin": "com.pe3mic.UnsignedPaintings.UnsignedPaintingsMixinPlugin",
+  "client": [
+    "AbstractSignEditScreenMixin",
+    "BannerBlockEntityMixin",
+    "BannerBlockEntityRendererMixin",
+    "BannerBlockEntityRenderStateMixin",
+    "MinecraftClientMixin",
+    "ScreenshotRecorderMixin",
+    "SectionCompilerMixin",
+    "SelectionManagerMixin",
+    "ShieldModelRendererMixin",
+    "SignBlockEntityMixin",
+    "SignBlockEntityRendererMixin",
+    "SignBlockEntityRenderStateMixin",
+    "SignEditScreenMixin",
+    "TextureManagerAccessor",
+    "compat.fabrication.FabricationFixMixin",
+    "compat.sodium.AbstractBlockRenderContextAccessor",
+    "compat.sodium.SodiumBlockRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,4 +1,4 @@
-# Signed Paintings
+# Unsigned Paintngs
 
 Bring your own custom images into the game as vanilla-like paintings using signs - anyone else with the mod will see them too! Just paste in an image URL into an empty sign!
 

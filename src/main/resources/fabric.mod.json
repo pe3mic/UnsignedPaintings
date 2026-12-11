@@ -1,8 +1,8 @@
 {
 	"schemaVersion": 1,
-	"id": "signed_paintings",
+	"id": "unsigned_paintings",
 	"version": "${version}",
-	"name": "Signed Paintings",
+	"name": "Unsigned Paintngs",
 	"description": "Render custom paintings client side through signs",
 	"authors": [
 		"Nettakrim"
@@ -11,21 +11,21 @@
 		"Artur Bondarenko", "Seraphim", "ExtraJuiceMan"
 	],
 	"contact": {
-		"sources": "https://github.com/Nettakrim/Signed-Paintings"
+		"sources": "https://github.com/pe3mic/UnsignedPaintings"
 	},
 	"license": "LGPL-3.0",
-	"icon": "assets/signed_paintings/icon.png",
+	"icon": "assets/unsigned_paintings/icon.png",
 	"environment": "client",
 	"entrypoints": {
 		"client": [
-          "com.nettakrim.signed_paintings.SignedPaintingsClient"
+          "com.pe3mic.UnsignedPaintings.UnsignedPaintingsClient"
 		],
 		"bbe:renderer_registration_api": [
-			"com.nettakrim.signed_paintings.BBEEntryPoint"
+			"com.pe3mic.UnsignedPaintings.BBEEntryPoint"
 		]
 	},
 	"mixins": [
-		"signed_paintings.mixins.json"
+		"unsigned_paintings.mixins.json"
 	],
 	"depends": {
 		"fabricloader": ">=0.18.5",
